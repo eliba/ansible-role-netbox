@@ -228,12 +228,21 @@
         - netbox_stable and netbox_stable_version is version('2.10.0', '>=')
           or netbox_git and _netbox_git_contains_trace_paths.rc == 0
 
-    - name: Build the local documentation
+    - name: Build the local documentation for Netbox < 4.6.0
       shell:
         cmd: "{{ netbox_virtualenv_path }}/bin/mkdocs build"
         chdir: "{{ netbox_current_path }}"
       when:
         - netbox_stable and netbox_stable_version is version('3.0.0', '>=')
+          and netbox_stable_version is version('4.6.0', '<')
+          or netbox_git and _netbox_git_contains_mkdocs.rc == 0
+
+    - name: Build the local documentation for Netbox >= 4.6.0
+      shell:
+        cmd: "{{ netbox_virtualenv_path }}/bin/zensical build"
+        chdir: "{{ netbox_current_path }}"
+      when:
+        - netbox_stable and netbox_stable_version is version('4.6.0', '>=')
           or netbox_git and _netbox_git_contains_mkdocs.rc == 0
 
     - name: Create a super user for NetBox
